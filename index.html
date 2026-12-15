@@ -323,7 +323,6 @@
             height: 450px;
             min-height: 450px;
             width: 100%;
-            background: #e9eef5;
             border-radius: 8px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
             z-index: 1;
@@ -558,36 +557,22 @@
     <!-- Leaflet JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
     <script>
-        // Hero Background Image Slider
         document.addEventListener("DOMContentLoaded", function() {
             let slides = document.querySelectorAll(".hero-slider .slide");
             let currentSlide = 0;
-            if (slides.length > 0) {
-                setInterval(function() {
-                    slides[currentSlide].classList.remove("active");
-                    currentSlide = (currentSlide + 1) % slides.length;
-                    slides[currentSlide].classList.add("active");
-                }, 5000);
-            }
+            
+            setInterval(function() {
+                slides[currentSlide].classList.remove("active");
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add("active");
+            }, 5000); 
         });
 
-        // Live Interactive Map Initialization
         window.addEventListener('load', function() {
-            var mapContainer = document.getElementById('reach-map');
-            if (!mapContainer) return;
+            var map = L.map('reach-map').setView([14.5, 78.5], 6);
 
-            if (typeof L === 'undefined') {
-                mapContainer.innerHTML = '<div style="padding:40px;text-align:center;color:#555;">Map library could not load. Please check your internet connection and refresh.</div>';
-                return;
-            }
-
-            var map = L.map('reach-map', {
-                scrollWheelZoom: false
-            }).setView([14.8, 78.8], 6);
-
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-                maxZoom: 18
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
             }).addTo(map);
 
             // Coverage circles for your states
@@ -616,16 +601,9 @@
             L.marker([9.9252, 78.1198]).addTo(map)
                 .bindPopup("<b>Madurai Zone</b><br>Tamil Nadu<br>Currently operational & expanding");
 
-            // Recalculate map container dimensions cleanly
             setTimeout(function() {
                 map.invalidateSize();
             }, 250);
-
-            if (window.ResizeObserver) {
-                new ResizeObserver(function() {
-                    map.invalidateSize();
-                }).observe(mapContainer);
-            }
         });
     </script>
 </body>
